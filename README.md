@@ -17,10 +17,22 @@ fedora:
 ```bash
 sudo dnf install clang qemu-user qemu-system-riscv lld
 ```
+clone:
+```
+git clone https://github.com/Spark703/riscv-tree.git
+cd riscv-tree
+```
 
 create .elf file:
 ```bash
-sudo dnf install clang qemu-user qemu-system-riscv lld
+clang --target=riscv64 \
+                                                         -march=rv64gc \
+                                                         -mabi=lp64d \
+                                                         -nostdlib \
+                                                         -fuse-ld=lld \
+                                                         -Wl,-Ttext=0x80000000 \
+                                                         tree.S \
+                                                         -o tree.elf
 ```
 
 ### using:
